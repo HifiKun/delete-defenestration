@@ -12,13 +12,16 @@ import sys
 
 WORD = "defenestration"
 
+# The sealed gate for this competition: 1 to 77 characters, one word.
+MAX_CHARS = 77
+
 OUTPUT_PATH = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
 
 
 def main() -> int:
     text = WORD.strip()
-    if not text or len(text) > 77 or any(ch.isspace() for ch in text):
-        print("error: entry must be one word of 1-77 characters", file=sys.stderr)
+    if not text or len(text) > MAX_CHARS or any(ch.isspace() for ch in text):
+        print(f"error: entry must be one word of 1-{MAX_CHARS} characters", file=sys.stderr)
         return 1
     out_dir = os.path.dirname(OUTPUT_PATH)
     if out_dir:
